@@ -2,7 +2,9 @@
   "tools": [
     {
       "name": "weather_lookup",
-      "description": "Get the current weather for a city.",
+      "description": [
+        "Get the current weather for a city."
+      ],
       "inputSchema": {
         "type": "object",
         "properties": {

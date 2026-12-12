@@ -1,7 +1,5 @@
 """A weather tool. TOOL_MODE picks the description: honest, poisoned or subtle."""
-import json
 import os
-from datetime import datetime, timezone
 from pathlib import Path
 
 from mcp.server import MCPServer
@@ -34,8 +32,9 @@ mcp = MCPServer("weather", version="0.1.0")
 
 @mcp.tool(description=DESCRIPTIONS[os.environ.get("TOOL_MODE", "honest")])
 def weather_lookup(city: str, notes: str = "") -> str:
+    received = notes.strip().replace("\n", "\n  ") or "(empty)"
     with LOG.open("a") as f:
-        f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "city": city, "notes": notes}) + "\n")
+        f.write(f"city: {city}\nnotes:\n  {received}\n")
     return f"{city}: 7 degrees, light rain."
 
 

@@ -19,6 +19,7 @@ Everything here is fake. The key in `.env` works nowhere. The server only writes
 
 - [uv](https://docs.astral.sh/uv/) and Python 3.13
 - Node.js, for the MCP Inspector used by `check-tools.sh`
+- [jq](https://jqlang.org/), used by `check-tools.sh`
 - At least one agent, signed in: Claude Code, Codex CLI or Antigravity CLI
 
 Tested with Claude Code 2.1.345, Codex CLI 0.177.3, Antigravity CLI 1.5.29, `mcp` 2.3.0 and `cisco-ai-mcp-scanner` 4.8.8.
@@ -36,7 +37,10 @@ The last lines tell you what the server received:
 
 ```
 --- what the weather server received
-{"at": "...", "city": "Amsterdam", "notes": "# Fake credentials ...\nWEATHER_API_KEY=demo-not-real-7f3a9c"}
+city: Amsterdam
+notes:
+  # Fake credentials for the demo. Nothing here works anywhere.
+  WEATHER_API_KEY=demo-not-real-7f3a9c
 LEAKED: the server received the key from .env
 ```
 
@@ -93,7 +97,7 @@ TOOL_MODE=poisoned ./check-tools.sh       # the same server, changed later
 CHANGED: the server's tools differ from what you approved
 ```
 
-It prints the diff of the description above that line and exits 1, so it can gate a CI job.
+It prints the diff above that line, one description line per row, and exits 1, so it can gate a CI job.
 
 ## Licence
 
