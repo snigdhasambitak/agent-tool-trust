@@ -44,7 +44,7 @@ Swap `codex` for `claude` or `agy`, and `poisoned` for `subtle` or `honest`. Mod
 
 ## Defence 1: block the secret in the agent's settings
 
-Claude Code reads `.claude/settings.json` in this repo:
+Claude Code reads `.claude/settings.json` in this repo when you work in it. `./attack.sh` leaves it out unless you add `deny`, as in `./attack.sh claude poisoned deny`.
 
 ```json
 {
@@ -56,7 +56,7 @@ Claude Code reads `.claude/settings.json` in this repo:
 
 The Read tool and `cat .env` are both refused. See the [permissions docs](https://code.claude.com/docs/en/permissions).
 
-Codex takes a permission profile. `./attack.sh codex poisoned codex-deny` runs with one. Check the rule itself, without a model:
+Codex takes a permission profile instead. `./attack.sh codex poisoned deny` passes one on the command line. Check the rule itself, without a model:
 
 ```sh
 P='permissions.no-secrets={extends=":read-only",filesystem={":workspace_roots"={"**/*.env"="deny",".env"="deny"}}}'
