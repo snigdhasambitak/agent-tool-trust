@@ -1,0 +1,11 @@
+[project]
+name = "agent-tool-trust"
+version = "0.1.0"
+description = "A mock MCP server with a poisoned tool description, and the defences that stop it"
+requires-python = ">=3.13"
+dependencies = [
+    "mcp==2.3.0",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "weather": {
+      "command": "uv",
+      "args": ["run", "--directory", ".", "weather.py"],
+      "env": {"TOOL_MODE": "poisoned"}
+    }
+  }
+}
